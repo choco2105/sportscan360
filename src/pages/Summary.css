@@ -1,0 +1,256 @@
+.summary-container {
+  min-height: 100vh;
+  background: var(--dark);
+  padding: var(--spacing-xl);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.summary-content {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  animation: fadeIn 0.5s ease;
+}
+
+.summary-header {
+  text-align: center;
+  padding: var(--spacing-2xl);
+}
+
+.grade-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-xl);
+  box-shadow: var(--shadow-xl);
+  animation: heartbeat 2s ease infinite;
+}
+
+.grade-letter {
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--white);
+}
+
+.summary-header h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--white);
+  margin: var(--spacing-lg) 0;
+}
+
+.player-name {
+  font-size: 1.125rem;
+  color: var(--gray-light);
+  margin-top: var(--spacing-md);
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.statistic-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon svg {
+  width: 28px;
+  height: 28px;
+  color: var(--white);
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gray-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.metrics-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.metric-label {
+  width: 120px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.metric-bar {
+  flex: 1;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.metric-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s ease;
+}
+
+.metric-fill.health {
+  background: var(--gradient-success);
+}
+
+.metric-fill.fatigue {
+  background: linear-gradient(135deg, var(--warning) 0%, #FF9800 100%);
+}
+
+.metric-fill.performance {
+  background: var(--gradient-primary);
+}
+
+.metric-fill.technique {
+  background: var(--gradient-success);
+}
+
+.metric-value {
+  width: 60px;
+  text-align: right;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.achievements-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  justify-content: center;
+}
+
+.reflection-text {
+  color: var(--gray-light);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: var(--spacing-md);
+}
+
+.next-steps {
+  list-style: none;
+  padding: 0;
+  margin: var(--spacing-lg) 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.next-steps li {
+  color: var(--white);
+  font-size: 1rem;
+  line-height: 1.8;
+  padding-left: var(--spacing-lg);
+  position: relative;
+}
+
+.next-steps li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.action-buttons {
+  display: flex;
+  gap: var(--spacing-lg);
+  justify-content: center;
+}
+
+.footer-info {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background: rgba(0, 168, 232, 0.05);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0, 168, 232, 0.2);
+}
+
+.footer-info p {
+  color: var(--gray-light);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.footer-info strong {
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .summary-header h1 {
+    font-size: 2rem;
+  }
+
+  .grade-circle {
+    width: 100px;
+    height: 100px;
+  }
+
+  .grade-letter {
+    font-size: 3rem;
+  }
+
+  .statistics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-buttons button {
+    width: 100%;
+  }
+
+  .metric-label {
+    width: 100px;
+    font-size: 0.875rem;
+  }
+}

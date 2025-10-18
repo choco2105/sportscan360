@@ -1,0 +1,112 @@
+.progress-container {
+  width: 100%;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.progress-percentage {
+  color: var(--primary);
+}
+
+.progress {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-sm {
+  height: 8px;
+}
+
+.progress-md {
+  height: 16px;
+}
+
+.progress-lg {
+  height: 24px;
+}
+
+.progress-bar {
+  height: 100%;
+  transition: width 0.6s ease, background 0.3s ease;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.progress-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+}
+
+/* Variantes de color */
+.progress-primary {
+  background: var(--gradient-primary);
+}
+
+.progress-success {
+  background: var(--gradient-success);
+}
+
+.progress-warning {
+  background: linear-gradient(135deg, var(--warning) 0%, #FF9800 100%);
+}
+
+.progress-danger {
+  background: var(--gradient-danger);
+}
+
+/* Animación */
+.progress-animated .progress-bar {
+  animation: progressPulse 2s ease-in-out infinite;
+}
+
+@keyframes progressPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}

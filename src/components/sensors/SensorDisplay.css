@@ -1,0 +1,211 @@
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+  margin: var(--spacing-xl) 0;
+}
+
+.sensor-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--dark-light);
+  border-radius: var(--radius-lg);
+  border: 2px solid transparent;
+  transition: all var(--transition-base);
+  overflow: hidden;
+}
+
+.sensor-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary);
+  transition: all var(--transition-base);
+}
+
+.sensor-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.sensor-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 168, 232, 0.2);
+  flex-shrink: 0;
+}
+
+.sensor-icon svg {
+  width: 24px;
+  height: 24px;
+  color: var(--primary);
+}
+
+.sensor-content {
+  flex: 1;
+}
+
+.sensor-label {
+  font-size: 0.75rem;
+  color: var(--gray-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--spacing-xs);
+}
+
+.sensor-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--white);
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-xs);
+}
+
+.sensor-unit {
+  font-size: 1rem;
+  color: var(--gray-light);
+  font-weight: 400;
+}
+
+.sensor-pulse {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--primary);
+  opacity: 0.5;
+  animation: sensorPulse 2s ease-in-out infinite;
+}
+
+@keyframes sensorPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scaleX(0.8);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scaleX(1);
+  }
+}
+
+/* Estados */
+.sensor-normal::before {
+  background: var(--primary);
+}
+
+.sensor-normal .sensor-icon {
+  background: rgba(0, 168, 232, 0.2);
+}
+
+.sensor-normal .sensor-icon svg {
+  color: var(--primary);
+}
+
+.sensor-optimal::before {
+  background: var(--success);
+}
+
+.sensor-optimal .sensor-icon {
+  background: rgba(0, 217, 163, 0.2);
+}
+
+.sensor-optimal .sensor-icon svg {
+  color: var(--success);
+}
+
+.sensor-optimal .sensor-pulse {
+  background: var(--success);
+}
+
+.sensor-warning::before {
+  background: var(--warning);
+}
+
+.sensor-warning .sensor-icon {
+  background: rgba(255, 184, 0, 0.2);
+}
+
+.sensor-warning .sensor-icon svg {
+  color: var(--warning);
+  animation: warningBlink 1s ease-in-out infinite;
+}
+
+.sensor-warning .sensor-pulse {
+  background: var(--warning);
+}
+
+.sensor-critical::before {
+  background: var(--danger);
+}
+
+.sensor-critical .sensor-icon {
+  background: rgba(255, 87, 87, 0.2);
+}
+
+.sensor-critical .sensor-icon svg {
+  color: var(--danger);
+  animation: criticalPulse 0.5s ease-in-out infinite;
+}
+
+.sensor-critical .sensor-pulse {
+  background: var(--danger);
+  animation: criticalPulse 0.5s ease-in-out infinite;
+}
+
+.sensor-low::before {
+  background: var(--gray);
+}
+
+.sensor-low .sensor-icon {
+  background: rgba(107, 114, 128, 0.2);
+}
+
+.sensor-low .sensor-icon svg {
+  color: var(--gray);
+}
+
+.sensor-low .sensor-pulse {
+  background: var(--gray);
+}
+
+@keyframes warningBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes criticalPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .sensor-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  .sensor-value {
+    font-size: 1.5rem;
+  }
+}

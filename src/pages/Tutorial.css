@@ -1,0 +1,168 @@
+.tutorial-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+  background: var(--dark);
+}
+
+.tutorial-content {
+  width: 100%;
+  max-width: 700px;
+}
+
+.tutorial-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.progress-bar-container {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.progress-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all var(--transition-base);
+}
+
+.progress-dot.active {
+  background: var(--primary);
+  transform: scale(1.3);
+  box-shadow: 0 0 12px rgba(0, 168, 232, 0.5);
+}
+
+.progress-text {
+  color: var(--gray-light);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.tutorial-card {
+  background: var(--dark-light);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.tutorial-icon {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.tutorial-icon-primary {
+  background: var(--gradient-primary);
+}
+
+.tutorial-icon-success {
+  background: var(--gradient-success);
+}
+
+.tutorial-icon-danger {
+  background: var(--gradient-danger);
+}
+
+.tutorial-icon-warning {
+  background: linear-gradient(135deg, var(--warning) 0%, #FF9800 100%);
+}
+
+.tutorial-icon-info {
+  background: linear-gradient(135deg, #00A8E8 0%, #00D9A3 100%);
+}
+
+.tutorial-icon svg {
+  color: var(--white);
+}
+
+.tutorial-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: var(--spacing-md);
+}
+
+.tutorial-description {
+  font-size: 1.125rem;
+  color: var(--gray-light);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.tutorial-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  text-align: left;
+}
+
+.detail-item {
+  background: rgba(0, 0, 0, 0.3);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--primary);
+  color: var(--white);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  opacity: 0;
+  animation: slideUp 0.5s forwards;
+}
+
+.tutorial-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .tutorial-title {
+    font-size: 1.5rem;
+  }
+
+  .tutorial-icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .tutorial-icon svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .tutorial-actions {
+    flex-direction: column;
+  }
+
+  .tutorial-actions button {
+    width: 100%;
+  }
+
+  .tutorial-card {
+    padding: var(--spacing-xl);
+  }
+}

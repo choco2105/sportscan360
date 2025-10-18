@@ -1,0 +1,131 @@
+.phase2-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.exercises-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.exercise-card {
+  position: relative;
+}
+
+.exercise-card.completed {
+  background: linear-gradient(135deg, rgba(0, 217, 163, 0.1) 0%, rgba(0, 179, 134, 0.1) 100%);
+  border-color: var(--success);
+}
+
+.exercise-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.exercise-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exercise-icon svg {
+  color: var(--white);
+}
+
+.exercise-header h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.exercise-header p {
+  font-size: 0.875rem;
+  color: var(--gray-light);
+  margin: 0;
+}
+
+.exercise-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-md);
+}
+
+.exercise-stats .stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--white);
+}
+
+.exercise-progress {
+  margin-bottom: var(--spacing-lg);
+}
+
+.time-display {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--gradient-primary);
+  transition: width 0.3s ease;
+}
+
+.completed-badge {
+  width: 100%;
+  justify-content: center;
+  padding: var(--spacing-md);
+}
+
+.completion-section {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.completion-section h2 {
+  font-size: 1.5rem;
+  color: var(--white);
+  margin: 0;
+}
+
+.completion-section p {
+  color: var(--gray-light);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .exercises-grid {
+    grid-template-columns: 1fr;
+  }
+}

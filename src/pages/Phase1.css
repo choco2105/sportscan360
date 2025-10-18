@@ -1,0 +1,220 @@
+.phase1-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.intro-card {
+  text-align: center;
+}
+
+.intro-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-md);
+  color: var(--white);
+}
+
+.intro-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--gray-light);
+}
+
+.warmup-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.warmup-step {
+  transition: all var(--transition-base);
+}
+
+.step-locked {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.step-active {
+  box-shadow: 0 0 0 4px rgba(0, 168, 232, 0.3);
+}
+
+.step-completed {
+  background: linear-gradient(135deg, rgba(0, 217, 163, 0.1) 0%, rgba(0, 179, 134, 0.1) 100%);
+  border-color: var(--success);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.step-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-completed .step-icon {
+  background: var(--gradient-success);
+}
+
+.step-icon svg {
+  color: var(--white);
+}
+
+.step-info {
+  flex: 1;
+}
+
+.step-info h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: var(--spacing-xs);
+}
+
+.step-info p {
+  color: var(--gray-light);
+  font-size: 0.9375rem;
+}
+
+.step-status {
+  flex-shrink: 0;
+}
+
+.step-actions {
+  background: rgba(0, 0, 0, 0.2);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.time-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.time-label {
+  color: var(--gray-light);
+}
+
+.time-value {
+  color: var(--primary);
+}
+
+.progress-container {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--gradient-primary);
+  transition: width 0.3s ease;
+  border-radius: var(--radius-full);
+}
+
+.action-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+}
+
+.completion-card {
+  animation-delay: 0.3s;
+}
+
+.completion-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  text-align: center;
+}
+
+.completion-icon {
+  color: var(--success);
+  animation: heartbeat 1s ease-in-out;
+}
+
+.completion-content h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.completion-content p {
+  color: var(--gray-light);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.coach-tip {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: flex-start;
+}
+
+.coach-tip svg {
+  color: var(--warning);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.coach-tip h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: var(--spacing-xs);
+}
+
+.coach-tip p {
+  color: var(--gray-light);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .step-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .step-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .step-status {
+    width: 100%;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-buttons button {
+    width: 100%;
+  }
+}
